@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Automatic Door Control</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .door {
+      width: 200px;
+      height: 300px;
+      margin: 20px auto;
+      position: relative;
+      border: 5px solid #333;
+      background-color: #ccc;
+      transition: background-color 0.5s;
+    }
+
+    .door.open {
+      background-color: #4CAF50;
+    }
+
+    .door-status {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="door-status">Door is CLOSED</div>
+  <div class="door" id="door"></div>
+  <button onclick="toggleDoor()">Open Door</button>
+
+  <script>
+    const door = document.getElementById('door');
+    const status = document.querySelector('.door-status');
+    const button = document.querySelector('button');
+
+    let isOpen = false;
+
+    function toggleDoor() {
+      isOpen = !isOpen;
+      if (isOpen) {
+        door.classList.add('open');
+        status.textContent = 'Door is OPEN';
+        button.textContent = 'Close Door';
+      } else {
+        door.classList.remove('open');
+        status.textContent = 'Door is CLOSED';
+        button.textContent = 'Open Door';
+      }
+    }
+  </script>
+
+</body>
+</html>
